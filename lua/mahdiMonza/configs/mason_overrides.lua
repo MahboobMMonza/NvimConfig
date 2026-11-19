@@ -16,7 +16,7 @@ return {
       "jdtls",
       "rust_analyzer",
       "mpls",
-      -- "ghostty-ls",
+      "bashls",
     },
     automatic_enable = {
       exclude = { "jdtls", "rust_analyzer" },
@@ -26,6 +26,7 @@ return {
     ensure_installed = {
       "prettierd",
       "stylua",
+      "shfmt",
       "clang-format",
       "ruff",
       "gofumpt",
