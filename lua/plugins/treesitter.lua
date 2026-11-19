@@ -6,7 +6,7 @@ local langs = {
   "lua",
   "markdown",
   "markdown_inline",
-  "ghostty",
+  -- "ghostty",
   "python",
   "rust",
   "typescript",

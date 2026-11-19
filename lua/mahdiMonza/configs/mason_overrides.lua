@@ -1,13 +1,8 @@
 return {
   mason = {
-    opts = {
-      registries = {
-        {
-          name = "ghostty-ls",
-          url = "https://github.com/MKindberg/ghostty-ls/releases",
-          type = "github",
-        },
-      },
+    registries = {
+      "github:mason-org/mason-registry",
+      "github:mkindberg/ghostty-ls",
     },
   },
   mason_lspconfig = {
@@ -39,6 +34,7 @@ return {
       "codelldb",
       "cpptools",
       "debugpy",
+      "ghostty-ls",
     },
   },
 }

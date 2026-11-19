@@ -18,9 +18,16 @@ function M.setup(_, opts)
   local server_overrides = require("mahdiMonza.configs.lsp_server_overrides")
   local lsp = vim.lsp
 
+  lsp.config.ghostty = {
+    cmd = { "ghostty-ls" },
+    filetypes = { "ghostty" },
+  }
+
   lsp.config("*", {
     capabilities = lsat.capabilities(),
   })
+
+  vim.lsp.enable("ghostty", true)
 
   for server, override in pairs(server_overrides) do
     lsp.config(server, override)
