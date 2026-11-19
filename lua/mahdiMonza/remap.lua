@@ -15,16 +15,15 @@ map("n", "<leader>zz", v.cmd.w)
 
 -- Keymaps for better default experience
 -- See `:help vim.keymap.set()`
-map({ "n", "v" }, "<Space>", "<Nop>", {
+map({ "n", "x" }, "<Space>", "<Nop>", {
   silent = true,
-  noremap = true,
   desc = "Set space to be <Nop> for leader key",
 })
 map(
-  { "n", "v" },
+  { "n", "x" },
   "Y",
   "yg$",
-  { noremap = true, desc = "Yank from cursor to end of line" }
+  { desc = "Yank from cursor to end of line" }
 )
 
 -- Remap for dealing with word wrap
@@ -33,13 +32,13 @@ map("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Remap to visually move selected text up and down and format it correctly
 map(
-  "v",
+  "x",
   "J",
   ":m '>+1<CR>gv=gv",
   { desc = "Move the current selection down one line", silent = true }
 )
 map(
-  "v",
+  "x",
   "K",
   ":m '<-2<CR>gv=gv",
   { desc = "Move the current selection up one line", silent = true }
@@ -49,10 +48,10 @@ map(
 map("n", "J", "mzJ`z")
 
 -- Remap H and L to go to the effective beginnings and endings of the current line
-map({ "n", "o", "v" }, "H", "^", { noremap = true, silent = true })
-map({ "n", "o", "v" }, "^", "H", { noremap = true, silent = true })
-map({ "n", "o", "v" }, "L", "$", { noremap = true, silent = true })
-map({ "n", "o", "v" }, "$", "L", { noremap = true, silent = true })
+map({ "n", "o", "x" }, "H", "^", { silent = true })
+map({ "n", "o", "x" }, "^", "H", { silent = true })
+map({ "n", "o", "x" }, "L", "$", { silent = true })
+map({ "n", "o", "x" }, "$", "L", { silent = true })
 
 -- Remap to re-center cursor when moving up half blocks
 map("n", "<C-d>", "<C-d>zz")
@@ -71,19 +70,19 @@ map("n", "n", "nzzzv")
 map("n", "N", "Nzzzv")
 
 -- Remap to yank to system register
-map({ "n", "v" }, "<leader>y", '"+y')
-map({ "n" }, "<leader>Y", '"+Y')
+map({ "n", "x" }, "gy", '"+y')
+map({ "n" }, "gY", '"+Y', { remap = true })
 
 -- Easier way to paste from system keyboard
-map({ "n", "v" }, "gp", '"+p', { desc = "Paste below from global clipboard" })
-map({ "n", "v" }, "gP", '"+P', { desc = "Paste above from global clipboard" })
+map({ "n", "x" }, "gp", '"+p', { desc = "Paste below from global clipboard" })
+map({ "n", "x" }, "gP", '"+P', { desc = "Paste above from global clipboard" })
 
 -- Don't leave visual mode after indenting
-map("v", ">", ">gv^")
-map("v", "<", "<gv^")
+map("x", ">", ">gv^")
+map("x", "<", "<gv^")
 
 map(
-  "v",
+  "x",
   ".",
   ":normal .<CR>",
   { silent = true, desc = "Apply previous command to selected text" }
