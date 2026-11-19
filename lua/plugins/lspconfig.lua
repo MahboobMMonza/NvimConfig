@@ -18,7 +18,7 @@ return {
         },
       },
       source = true,
-      virtual_text = true,
+      virtual_text = { prefix = "●" },
     },
   },
   dependencies = {
