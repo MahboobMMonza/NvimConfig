@@ -138,14 +138,14 @@ return {
     -- keybinds
     maps("n", "<leader>dg", dap.continue, "DAP Forwards Continue")
     maps("n", "<leader>dG", dap.reverse_continue, "DAP Reverse Continue")
-    maps("n", "<leader>df", dap.step_over, "DAP Step Over")
-    maps("n", "<leader>do", dap.step_out, "DAP Step Out")
-    maps("n", "<leader>di", function()
+    maps("n", "<S-Down>", dap.step_over, "DAP Step Over")
+    maps("n", "<S-Up>", dap.step_out, "DAP Step Out")
+    maps("n", "<S-Right>", function()
       dap.step_into({ askForTargets = true })
     end, "DAP Step Into")
     maps("n", "<leader>db", dap.toggle_breakpoint, "DAP Toggle Breakpoint")
     maps("n", "<leader>dC", dap.clear_breakpoints, "DAP Clear Breakpoints")
-    maps("n", "<leader>dS", dap.step_back, "DAP Step Back")
+    maps("n", "<S-Left>", dap.step_back, "DAP Step Back")
     maps("n", "<leader>dB", function()
       vim.ui.input({
         prompt = "Condition: ",
@@ -248,25 +248,5 @@ return {
         dap.widgets.hover()
       end
     end, "DAP Widgets (hover/evaluate)")
-
-    -- Load the configurations of a `.vscode/launch.json` for the current
-    -- project, so they can be picked like any other configuration.
-    vim.api.nvim_create_user_command("DapLaunchJson", function()
-      local ok, vscode = pcall(require, "dap.ext.vscode")
-      if not ok then
-        vim.notify(
-          "nvim-dap does not provide dap.ext.vscode",
-          vim.log.levels.WARN
-        )
-        return
-      end
-      local configs = vscode.getconfigs()
-      if vim.tbl_isempty(configs) then
-        vim.notify("No launch.json configurations found", vim.log.levels.WARN)
-        return
-      end
-      dap.configurations.launch_json = configs
-      vim.notify(("Loaded %d launch.json configurations"):format(#configs))
-    end, { desc = "Load .vscode/launch.json configurations" })
   end,
 }
