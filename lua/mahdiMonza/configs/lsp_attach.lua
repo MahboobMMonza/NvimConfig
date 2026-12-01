@@ -38,11 +38,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Common functionality for all LSPs
     local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
     local bufnr = args.buf
-    if client.server_capabilities.documentSymbolProvider then
-      pcall(function()
-        require("nvim-navic").setup({ lsp = { auto_attach = true } })
-      end)
-    end
     -- Shortcut for setting LSP keymaps
     mapper.set_maps(bufnr)
     -- Inlay hints

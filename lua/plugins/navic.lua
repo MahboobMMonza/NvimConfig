@@ -3,9 +3,10 @@ return {
   dependencies = { "neovim/nvim-lspconfig" },
   opts = {
     lsp = {
-      auto_attach = false,
+      auto_attach = true,
       preference = nil,
     },
     highlight = true,
+    separator = "  ",
   },
 }
