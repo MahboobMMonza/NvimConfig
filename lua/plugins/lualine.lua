@@ -1,12 +1,19 @@
+local function extract_hl_fg(hl)
+  local fg = vim.api.nvim_get_hl(0, { name = hl, link = false }).fg
+  return { fg = string.format("#%06x", fg) }
+end
+
 return {
   "nvim-lualine/lualine.nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
+  dependencies = { "nvim-tree/nvim-web-devicons", "SmiteshP/nvim-navic" },
   opts = {
     options = {
       icons_enabled = true,
       theme = "onedark",
       component_separators = { left = "", right = "" },
-      section_separators = { left = "", right = "" },
+      -- section_separators = { left = "", right = "" },
+      -- component_separators = { left = "", right = "" },
+      section_separators = { left = "", right = "" },
       disabled_filetypes = {
         statusline = {},
         winbar = {
@@ -29,8 +36,38 @@ return {
     sections = {
       lualine_a = { "mode" },
       lualine_b = { "branch", "diff", "diagnostics" },
-      lualine_c = { "filename" },
+      lualine_c = {
+        {
+          "filename",
+          file_status = false,
+        },
+        {
+          "navic",
+          color_correction = "static",
+          navic_opts = { highlights = true },
+        },
+      },
       lualine_x = {
+        {
+          function()
+            if vim.bo.modified then
+              return "  "
+            end
+            if vim.bo.readonly then
+              return "  "
+            end
+            return ""
+          end,
+          color = function()
+            if vim.bo.modified then
+              return extract_hl_fg("DiagnosticInfo")
+            end
+            if vim.bo.readonly then
+              return extract_hl_fg("DiagnosticWarn")
+            end
+            return nil
+          end,
+        },
         { "encoding" },
         { "fileformat" },
         { "filetype", colored = true },
@@ -47,15 +84,7 @@ return {
       lualine_z = {},
     },
     tabline = {},
-    winbar = {
-      lualine_c = {
-        {
-          "navic",
-          color_correction = "dynamic",
-          navic_opts = { highlights = true },
-        },
-      },
-    },
+    winbar = {},
     inactive_winbar = {},
     extensions = { "nvim-tree", "fugitive" },
   },
