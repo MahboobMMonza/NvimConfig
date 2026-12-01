@@ -64,9 +64,10 @@ return {
     cmdline = { enabled = true },
     snippets = { preset = "luasnip" },
     sources = {
-      default = { "lsp", "snippets", "path", "git", "buffer" },
+      default = { "lsp", "snippets", "path", "buffer", "git" },
       per_filetype = {
         ["dap-repl"] = { "dap" },
+        ghostty = { inherit_defaults = true, "ghostty" },
       },
       providers = {
         lsp = { fallbacks = { "buffer" } },
@@ -77,6 +78,9 @@ return {
         git = {
           name = "Git",
           module = "blink-cmp-git",
+          enabled = function ()
+            return vim.tbl_contains({ "gitcommit", "octo", "NeogitCommitMessage" }, vim.bo.filetype)
+          end,
           opts = { git_status = true },
         },
         ghostty = {
