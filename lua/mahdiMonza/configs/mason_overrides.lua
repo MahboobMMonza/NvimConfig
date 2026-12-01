@@ -17,6 +17,7 @@ return {
       "rust_analyzer",
       "mpls",
       "bashls",
+      "shuck",
     },
     automatic_enable = {
       exclude = { "jdtls", "rust_analyzer" },
