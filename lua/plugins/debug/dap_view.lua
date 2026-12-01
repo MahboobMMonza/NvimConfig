@@ -34,7 +34,7 @@ return {
       },
     },
     windows = {
-      size = 0.35,
+      size = 0.40,
       position = "left",
     },
     auto_toggle = true,

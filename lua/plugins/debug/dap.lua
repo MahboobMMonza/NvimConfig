@@ -166,18 +166,7 @@ return {
         end
       end)
     end, "DAP Set Conditional Breakpoint (input condition)")
-    maps(
-      "n",
-      "<leader>du",
-      view_call("toggle"),
-      "DAP View: Toggle User Interface"
-    )
-    maps(
-      "n",
-      "<leader>dud",
-      view_call("close"),
-      "DAP View: Close User Interface and Terminal"
-    )
+    maps("n", "<leader>dud", view_call("toggle"), "DAP View: Toggle View")
     maps("n", "<leader>duh", view_call("hover"), "DAP View: Hover Variable")
     maps(
       "n",
