@@ -83,21 +83,11 @@ return {
     dap.configurations.c = configs_struct.configurations.c_cpp
 
     -- Python (debugpy) adapter and sane configs.
-    dap.adapters.python = function(cb, config)
-      if config.request == "attach" then
-        cb({
-          type = "server",
-          port = config.port or 5678,
-          host = config.host or "127.0.0.1",
-        })
-      else
-        cb({
-          type = "executable",
-          command = "python",
-          args = { "-m", "debugpy.adapter" },
-        })
-      end
-    end
+    dap.adapters.python = {
+      type = "executable",
+      command = vim.fn.stdpath("data") .. "/mason/bin/debugpy-adapter",
+    }
+
     dap.configurations.python = {
       {
         type = "python",
